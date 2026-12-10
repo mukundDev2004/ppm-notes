@@ -19,6 +19,6 @@ python3 tools/build.py                                                  # conten
 ~/Projects/orbit/voice/.venv/bin/python -I tools/voice.py               # narration (Kokoro, local)
 ```
 
-Narration is generated on this PC with Kokoro (`bm_george` and `bf_emma`), pitched 10% lower,
+Narration is generated on this PC with Kokoro (`bm_george` and `bf_emma`),
 encoded as 24 kHz mono AAC. Only changed blocks are re-synthesised. Edit `content/unit-*.md`,
 rebuild, regenerate, commit.

@@ -12,10 +12,32 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+ACRONYMS = ["KPIs", "KPI", "MBO", "MBE", "CSR", "HRM", "HR", "ROI", "ESG", "SDGs", "SDG", "EV", "AI", "UN", "SWOT",
+            "PESTLE", "POSDCORB", "ICAI", "NGOs", "NGO"]
+SPELL = {"KPIs": "K P I's", "KPI": "K P I", "MBO": "M B O", "MBE": "M B E", "CSR": "C S R", "HRM": "H R M",
+         "HR": "H R", "ROI": "R O I", "ESG": "E S G", "SDGs": "S D G's", "SDG": "S D G", "EV": "E V", "AI": "A I",
+         "UN": "U N", "SWOT": "swot", "PESTLE": "pestle", "POSDCORB": "posdcorb", "ICAI": "I C A I",
+         "NGOs": "N G O's", "NGO": "N G O"}
+ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth"]
+NUMERIC_HEADS = {"no.", "no", "#", "s.no.", "s.no"}
+PLAIN_HEADS = {"meaning", "description", "explanation", "what it measures", "main idea", "key idea", "purpose",
+               "responsibility", "name", "style", "principle", "kpi", "limit", "indian law", "roles", "business contribution"}
+BASIS_HEADS = {"basis", "point", "aspect", "pair", ""}
+
+
+def lakh(m):
+    n = int(m.group(0).replace(",", ""))
+    return f"{n // 100000} lakh" if n % 100000 == 0 else f"{n / 100000:g} lakh"
+
+
 SAY_SUBS = [
-    (r"\[TB\]", ""), (r"\*\*|\*|`", ""), (r"→", " leads to "), (r"\bRs\.? ?", "rupees "),
+    (r"\[TB\]", ""), (r"\*\*|\*|`", ""), (r"\b\d{1,2},\d{2},\d{3}\b", lakh), (r"\b(\d),(\d)\b", r"\1 \2"),
+    (r"(\d)\s*-\s*(\d)", r"\1 to \2"), (r"\betc\.", "and so on"), (r"\(\s*", ", "), (r"\s*\)", ","),
+    (r"\b(" + "|".join(ACRONYMS) + r")\b", lambda m: SPELL[m.group(1)]), (r";", ","), (r",\s*([.,:])", r"\1"),
+    (r"\b([A-Z])-(?=[A-Z]\b)", r"\1 "), (r"→", " leads to "), (r"\bRs\.? ?", "rupees "),
     (r"₹ ?", "rupees "), (r"\be\.g\.", "for example"), (r"\bi\.e\.", "that is"), (r"&", " and "),
-    (r"\bvs\.?\b", "versus"), (r"(\w)/(\w)", r"\1 or \2"), (r"\s+", " "),
+    (r"\bvs\.?\b", "versus"), (r"(\w)/(\w)", r"\1 or \2"), (r"\s+", " "), (r"\s+([.,:])", r"\1"),
+    (r",\s*,", ","), (r"^[A-H]\.\s+", ""),
 ]
 
 
@@ -31,6 +53,39 @@ def say(text):
         text = re.sub(pattern, repl, text)
     text = text.strip()
     return text if not text or text[-1] in ".?!:" else text + "."
+
+
+def say_table(head, body):
+    h = [x.strip().lower() for x in head]
+    clean = lambda t: say(t).rstrip(".")
+    if h[0] in BASIS_HEADS:
+        cols = [x for x in head[1:] if x]
+        intro = f"Comparing {' and '.join(cols)}. " if cols else ""
+        rows = []
+        for r in body:
+            parts = [f"{head[i]}: {clean(c)}" if head[i] else clean(c) for i, c in enumerate(r[1:], 1) if c]
+            rows.append(f"{clean(r[0])}. " + ". ".join(parts) + ".")
+        return intro + " ".join(rows)
+    if len(head) == 2 and h[1] not in PLAIN_HEADS and h[0] not in NUMERIC_HEADS:
+        return " ".join(f"{clean(head[i])}: " + ", ".join(clean(r[i]) for r in body if r[i]) + "." for i in range(2))
+    start = 1 if h[0] in NUMERIC_HEADS else 0
+    rows = []
+    for r in body:
+        subject = clean(r[start])
+        if re.fullmatch(r"[\d ,]+", subject):
+            subject = f"{head[start]} {subject}"
+        parts = []
+        for i in range(start + 1, len(r)):
+            if not r[i]:
+                continue
+            if h[i] in ("example", "examples"):
+                parts.append(f"for example, {clean(r[i])}")
+            elif h[i] in PLAIN_HEADS:
+                parts.append(clean(r[i]))
+            else:
+                parts.append(f"{head[i].lower()}, {clean(r[i])}")
+        rows.append(f"{subject}: " + ", ".join(parts) + ".")
+    return " ".join(rows)
 
 
 def cells(line):
@@ -62,7 +117,7 @@ def parse_unit(path):
                     rows.append(cells(lines[i]))
                 i += 1
             head, body = rows[0], rows[1:]
-            spoken = ". ".join(", ".join(f"{h}: {c}" if h else c for h, c in zip(head, r)) for r in body)
+            spoken = say_table(head, body)
             section["blocks"].append({"type": "table", "head": [inline(h) for h in head],
                                       "rows": [[inline(c) for c in r] for r in body], "say": say(spoken)})
             continue
@@ -78,7 +133,8 @@ def parse_unit(path):
                 else:
                     items.append(text)
                 i += 1
-            spoken = ". ".join(f"{n}. {say(t)}" if ordered else say(t) for n, t in enumerate(items, 1))
+            spoken = " ".join(f"{ORDINALS[n] if n < 10 else 'Next'}, {say(t)}" if ordered else say(t)
+                              for n, t in enumerate(items))
             section["blocks"].append({"type": "ol" if ordered else "ul", "items": [inline(t) for t in items],
                                       "say": say(spoken)})
             continue

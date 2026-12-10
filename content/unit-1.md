@@ -96,13 +96,46 @@ Three views:
 
 ## 1.7 Role of managers and managerial skills
 
-**Mintzberg's 10 managerial roles**
+### Mintzberg's 10 managerial roles
+
+Henry Mintzberg studied what managers actually do and found **10 roles** in **3 groups**. A manager is not just someone who gives orders: they build relationships, handle information and make decisions.
 
 | Category | Roles |
 |---|---|
 | Interpersonal (F-L-L) | Figurehead, Leader, Liaison |
 | Informational (M-D-S) | Monitor, Disseminator, Spokesperson |
 | Decisional (E-D-R-N) | Entrepreneur, Disturbance handler, Resource allocator, Negotiator |
+
+**Interpersonal roles**: come from the manager's formal authority; about relationships with people inside and outside.
+
+| Role | Meaning | Example |
+|---|---|---|
+| Figurehead | Performs ceremonial and formal duties as the organisation's symbol | A principal presenting certificates at the annual function |
+| Leader | Motivates, guides, staffs and develops subordinates | A sales manager motivating the team to hit monthly targets |
+| Liaison | Builds contacts with peers and people outside | A marketing manager keeping links with agencies and distributors |
+
+**Informational roles**: the manager as the nerve centre of information.
+
+| Role | Meaning | Example |
+|---|---|---|
+| Monitor | Seeks and collects information about the organisation and its environment | Tracking customer feedback, competitors and sales reports |
+| Disseminator | Passes information to people inside the organisation | Explaining a new company policy to employees |
+| Spokesperson | Communicates information to outsiders | Explaining the new product strategy to the media or partners |
+
+**Decisional roles**: using information to make decisions and act.
+
+| Role | Meaning | Example |
+|---|---|---|
+| Entrepreneur | Spots opportunities and starts improvements or change | Launching a digital marketing strategy after preferences change |
+| Disturbance handler | Takes charge in crises, conflicts and unexpected problems | Resolving a dispute between workers or a machine breakdown |
+| Resource allocator | Decides where money, people, time and equipment go | Dividing the annual budget between training, technology and operations |
+| Negotiator | Represents the organisation in important negotiations | Negotiating prices and delivery terms with suppliers |
+
+**One manager, all 10 roles (a sales manager)**: represents the department at events (figurehead), motivates salespeople (leader), keeps distributor links (liaison), studies sales reports (monitor), shares market news with the team (disseminator), reports results to senior management (spokesperson), introduces a new sales strategy (entrepreneur), settles customer complaints (disturbance handler), allots territories and budgets (resource allocator), and negotiates with big customers (negotiator).
+
+**Memory trick**: Interpersonal **F-L-L**, Informational **M-D-S**, Decisional **E-D-R-N**.
+
+### Managerial skills
 
 **Katz's skills by level**
 - Conceptual skills (ideas): most needed at top level.

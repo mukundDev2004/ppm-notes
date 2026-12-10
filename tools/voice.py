@@ -1,4 +1,4 @@
-"""Narrate every block of data/notes.json with Kokoro, in a male and a female voice, 10% lower pitch.
+"""Narrate every block of data/notes.json with Kokoro, in a male and a female voice (PITCH < 1 lowers the pitch).
 
 Run with Orbit's voice venv (kokoro-onnx, numpy, PyAV):
     ~/Projects/orbit/voice/.venv/bin/python -I tools/voice.py [--voices male,female] [--only u3s1]
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODELS = Path("~/.local/share/orbit/models").expanduser()
 VOICES = {"male": ("bm_george", "en-gb"), "female": ("bf_emma", "en-gb")}
-PITCH = 0.9
+PITCH = 1.0
 SPEED = 1.0
 OUT_RATE = 24000
 BITRATE = 40000
